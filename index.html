@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Bears Honey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --burgundy: #a42325;
+      --burgundy-dark: #7e1a1c;
+      --honey: #c9860a;
+      --black: #111111;
+      --gray: #f5f4f0;
+      --mid-gray: #e0ddd7;
+      --text-muted: #777;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { display: block; width: 100%; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement {
+      background: var(--burgundy);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── HEADER / NAV ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--mid-gray);
+    }
+
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .nav-logo span { color: var(--burgundy); }
+
+    .nav-logo .bear-icon {
+      width: 38px;
+      height: 38px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--black);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--burgundy); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--black);
+      transition: color 0.2s;
+    }
+
+    .nav-actions button:hover { color: var(--burgundy); }
+
+    .cart-btn {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      background: var(--burgundy);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #1a0a00;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.55;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      color: var(--white);
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #f5c842;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 1;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .hero h1 span { color: #f5c842; }
+
+    .hero p {
+      font-size: 18px;
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 36px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+      border-color: var(--burgundy-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .btn-dark:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Floating leaves */
+    .leaf {
+      position: absolute;
+      opacity: 0.12;
+      animation: floatLeaf linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatLeaf {
+      0%   { transform: translateY(120%) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.12; }
+      90%  { opacity: 0.12; }
+      100% { transform: translateY(-120%) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 32px; }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--gray);
+      padding: 28px 32px;
+      border-top: 1px solid var(--mid-gray);
+      border-bottom: 1px solid var(--mid-gray);
+    }
+
+    .trust-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .trust-item svg { color: var(--burgundy); flex-shrink: 0; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--white); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      border: 1px solid var(--mid-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transform: translateY(-3px);
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--gray);
+      position: relative;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--burgundy);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .product-badge.coming-soon {
+      background: #555;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 16px;
+    }
+
+    .product-info .btn {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .btn-add {
+      background: var(--black);
+      color: white;
+      border-color: var(--black);
+    }
+
+    .btn-add:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .btn-notify {
+      background: var(--gray);
+      color: var(--black);
+      border-color: var(--mid-gray);
+    }
+
+    .btn-notify:hover {
+      background: var(--mid-gray);
+    }
+
+    /* ── VALUES ── */
+    .values-section { background: var(--gray); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 40px 32px;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--mid-gray);
+    }
+
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--burgundy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+    }
+
+    .value-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── QUALITY BANNER ── */
+    .quality-section {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .quality-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1471943038886-6e5b4d6f0c71?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.4;
+      background-color: #1a0a00;
+    }
+
+    .quality-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      color: var(--white);
+    }
+
+    .quality-content .section-label { color: #f5c842; }
+
+    .quality-content h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+
+    .quality-content p {
+      font-size: 17px;
+      opacity: 0.88;
+      max-width: 500px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--white); }
+
+    .testimonials-carousel {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      min-height: 180px;
+    }
+
+    .testimonial-slide {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .testimonial-slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .testimonial-stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px;
+      color: #f5c842;
+      font-size: 20px;
+    }
+
+    .testimonial-text {
+      font-size: clamp(20px, 3vw, 28px);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      color: var(--black);
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mid-gray);
+      cursor: pointer;
+      transition: background 0.2s;
+      border: none;
+    }
+
+    .dot.active { background: var(--burgundy); }
+
+    /* ── BLOG ── */
+    .blog-section { background: var(--gray); }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--mid-gray);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .blog-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+
+    .blog-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--mid-gray);
+    }
+
+    .blog-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .blog-card:hover .blog-img img { transform: scale(1.05); }
+
+    .blog-body { padding: 24px; }
+
+    .blog-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .blog-body h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .blog-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .blog-read-more {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .blog-card:hover .blog-read-more { gap: 10px; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: var(--burgundy);
+      color: var(--white);
+      text-align: center;
+      padding: 72px 32px;
+    }
+
+    .newsletter-section .section-label { color: #f5c842; }
+
+    .newsletter-section h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      margin-bottom: 12px;
+    }
+
+    .newsletter-section p {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-bottom: 36px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 15px 20px;
+      font-size: 15px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .newsletter-form button {
+      padding: 15px 28px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 0 4px 4px 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .newsletter-form button:hover { background: #333; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 32px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-logo span { color: var(--burgundy); }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: #aaa;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #333;
+      margin-bottom: 28px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--burgundy);
+      color: var(--white);
+      background: var(--burgundy);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 56px 20px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-radius: 4px; }
+      .newsletter-form button { border-radius: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    Free shipping on orders over $50 &nbsp;|&nbsp; 100% Raw &amp; Organic Honey
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#" class="nav-logo">
+        <svg class="bear-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19" cy="19" r="18" fill="#a42325"/>
+          <circle cx="12" cy="10" r="5" fill="#a42325" stroke="white" stroke-width="1.5"/>
+          <circle cx="26" cy="10" r="5" fill="#a42325" stroke="white" stroke-width="1.5"/>
+          <ellipse cx="19" cy="22" rx="11" ry="10" fill="white"/>
+          <circle cx="15" cy="20" r="2" fill="#a42325"/>
+          <circle cx="23" cy="20" r="2" fill="#a42325"/>
+          <ellipse cx="19" cy="25" rx="3.5" ry="2.5" fill="#a42325" opacity="0.4"/>
+          <path d="M16 28 Q19 30 22 28" stroke="#a42325" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        Happy <span>Bears</span> Honey
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <button aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+        <button class="cart-btn" aria-label="Cart" onclick="alert('Cart coming soon!')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-bg"></div>
+
+    <!-- Floating leaves -->
+    <svg class="leaf" style="left:10%;width:40px;animation-duration:14s;animation-delay:0s;" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="20" rx="14" ry="8" fill="white" transform="rotate(30,20,20)"/>
+    </svg>
+    <svg class="leaf" style="left:40%;width:30px;animation-duration:18s;animation-delay:4s;" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="20" rx="14" ry="8" fill="white" transform="rotate(-20,20,20)"/>
+    </svg>
+    <svg class="leaf" style="left:75%;width:50px;animation-duration:12s;animation-delay:2s;" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="20" rx="14" ry="8" fill="white" transform="rotate(60,20,20)"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">100% Raw &amp; Organic</p>
+      <h1>Savor.<br/><span>Every.</span><br/>Last. Drop.</h1>
+      <p>Pure, raw, organic honey — harvested with care from happy bees and brought straight to your table.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary">Shop All Honey</a>
+        <a href="#about" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        100% Organic
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        Ethically Sourced
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        No Bee Harmed
+      </div>
+      <div class="trust-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        Free Shipping $50+
+      </div>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="products-section" id="products">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Our Collection</p>
+          <h2 class="section-title">Pure Honey, Every Kind</h2>
+          <p class="section-sub">From wildflower to cinnamon and whipped — there's a jar for every taste.</p>
+        </div>
+        <a href="#products" class="btn btn-dark">View All Products</a>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80" alt="Raw Organic Wildflower Honey 16oz" />
+            <span class="product-badge">Best Seller</span>
+          </div>
+          <div class="product-info">
+            <h3>Raw Organic Wildflower Honey</h3>
+            <p class="product-price">$25.00 — 16oz</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Raw Organic Wildflower Honey 2oz Sampler" />
+          </div>
+          <div class="product-info">
+            <h3>Raw Organic Wildflower Honey</h3>
+            <p class="product-price">$6.00 — 2oz Sampler</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1612540139150-4b2e63294763?w=600&q=80" alt="Happy Bear Cinnamon Honey" />
+            <span class="product-badge coming-soon">Coming Soon</span>
+          </div>
+          <div class="product-info">
+            <h3>Happy Bear Cinnamon Honey</h3>
+            <p class="product-price">$20.00</p>
+            <button class="btn btn-notify">Notify Me</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1619348513986-38b31f7dc7c1?w=600&q=80" alt="Happy Bear Whipped Honey" />
+            <span class="product-badge coming-soon">Coming Soon</span>
+          </div>
+          <div class="product-info">
+            <h3>Happy Bear Whipped Honey</h3>
+            <p class="product-price">$20.00</p>
+            <button class="btn btn-notify">Notify Me</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Values / About -->
+  <section class="values-section" id="about">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label">Why Happy Bears</p>
+        <h2 class="section-title">Honey You Can Feel Good About</h2>
+        <p class="section-sub" style="margin:0 auto;">Every jar tells a story of care — for the bees, the planet, and you.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Fully Organic</h3>
+          <p>Every jar is certified organic — no pesticides, no additives, no shortcuts. Just pure, raw honey the way nature intended.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Made With Care</h3>
+          <p>Small-batch quality you can taste. We take pride in every step of our process, from hive to jar.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>No Bee Harmed</h3>
+          <p>We believe in ethical beekeeping. Our practices protect bee colonies and support healthy, thriving hives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Banner -->
+  <section class="quality-section">
+    <div class="quality-bg"></div>
+    <div class="quality-content">
+      <p class="section-label">Our Promise</p>
+      <h2>Highest Quality,<br/>Every Single Jar.</h2>
+      <p>We hold every batch to the highest standard. Raw, unfiltered, and packed with the natural goodness your body deserves.</p>
+      <a href="#products" class="btn btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label">Customer Love</p>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+
+      <div class="testimonials-carousel">
+        <div class="testimonial-slide active">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The only honey I will ever eat!"</p>
+          <p class="testimonial-author">— Sarah M., Verified Buyer</p>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Absolutely incredible. I put it in everything — my tea, my oatmeal, my life."</p>
+          <p class="testimonial-author">— James R., Verified Buyer</p>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best honey I've ever tasted. You can really tell it's the real thing."</p>
+          <p class="testimonial-author">— Priya L., Verified Buyer</p>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Ordered the sampler and now I'm hooked. Bought four more jars!"</p>
+          <p class="testimonial-author">— Marcus T., Verified Buyer</p>
+        </div>
+      </div>
+
+      <div class="carousel-dots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+        <button class="dot" onclick="goToSlide(2)"></button>
+        <button class="dot" onclick="goToSlide(3)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="blog-section" id="blog">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <p class="section-label">The Hive</p>
+          <h2 class="section-title">A Look Inside the Hive</h2>
+          <p class="section-sub">Stories, tips, and bee wisdom from our team.</p>
+        </div>
+        <a href="#blog" class="btn btn-dark">View All Posts</a>
+      </div>
+
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1558618047-f4e90e4e01eb?w=600&q=80" alt="Bees and food security" />
+          </div>
+          <div class="blog-body">
+            <p class="blog-tag">Bees &amp; Nature</p>
+            <h3>Why Bees Are Essential to Global Food Security</h3>
+            <p>Without bees, our food system would look very different. Here's why these tiny creatures matter more than you think.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1497864149936-d3163f0c0f4b?w=600&q=80" alt="Bees and flowers" />
+          </div>
+          <div class="blog-body">
+            <p class="blog-tag">Bee Behavior</p>
+            <h3>Why Bees Like Different Kinds of Flowers</h3>
+            <p>Bees are surprisingly picky. Learn what draws them to certain blooms and how it shapes the flavor of your honey.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1471943038886-6e5b4d6f0c71?w=600&q=80" alt="Types of honey" />
+          </div>
+          <div class="blog-body">
+            <p class="blog-tag">Honey Guide</p>
+            <h3>The Sweet Truth: Exploring Different Types of Honey</h3>
+            <p>Raw, creamed, manuka — not all honey is created equal. We break down the differences so you can find your perfect jar.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section" id="contact">
+    <p class="section-label">Stay Connected</p>
+    <h2>Join the Hive</h2>
+    <p>Get recipes, bee updates, and exclusive offers delivered to your inbox.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Your email address" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">Happy <span>Bears</span> Honey</div>
+          <p>Pure, raw, organic honey — ethically sourced and made with love. From our hives to your table.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#products">All Honey</a></li>
+            <li><a href="#products">Wildflower Honey</a></li>
+            <li><a href="#products">Cinnamon Honey</a></li>
+            <li><a href="#products">Whipped Honey</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#">Wholesale</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p>© 2024 Happy Bears Honey. All rights reserved.</p>
+        <div class="social-links">
+          <!-- Facebook -->
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.29 6.29 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Testimonial Carousel ──
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % slides.length);
+    }, 5000);
+
+    // ── Cart ──
+    let cartCount = 0;
+    const cartCountEl = document.querySelector('.cart-count');
+
+    function addToCart(btn) {
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      btn.textContent = 'Added!';
+      btn.style.background = '#2d7a2d';
+      btn.style.borderColor = '#2d7a2d';
+      setTimeout(() => {
+        btn.textContent = 'Add to Cart';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+      }, 1500);
+    }
+
+    // ── Newsletter ──
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Subscribed!';
+      btn.style.background = '#2d7a2d';
+      input.value = '';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        btn.style.background = '';
+      }, 3000);
+    }
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.product-card, .value-card, .blog-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
